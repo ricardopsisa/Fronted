@@ -1,0 +1,74 @@
+<div class="kanban-container">
+  <form class="bandan-aside" [formGroup]="taskForm">
+    <h1>Mini Kanban</h1>
+    <input formControlName="title" type="text" placeholder="Task title" />
+    <textarea formControlName="description" placeholder="Task description"></textarea>
+    <button mat-button (click)="createTask()">Add Task</button>
+  </form>
+  <!-- 🟩 TO DO -->
+  <div class="kanban-column">
+    <h2>To Do</h2>
+    <div
+      cdkDropList
+      id="todoList"
+      [cdkDropListData]="todo()"
+      [cdkDropListConnectedTo]="['inProgressList', 'doneList']"
+      class="kanban-list"
+      (cdkDropListDropped)="drop($event)"
+    >
+      @for (task of todo(); track task.id) {
+        <app-task-card
+        cdkDrag
+        [task]="task"
+        (taskDeleted)="deleteTask($event)"
+        (taskEdited)="editTask($event)"
+      ></app-task-card>
+      
+      }
+    </div>
+  </div>
+
+  <!-- 🟨 IN PROGRESS -->
+  <div class="kanban-column">
+    <h2>In Progress</h2>
+    <div
+      cdkDropList
+      id="inProgressList"
+      [cdkDropListData]="inProgress()"
+      [cdkDropListConnectedTo]="['todoList', 'doneList']"
+      class="kanban-list"
+      (cdkDropListDropped)="drop($event)"
+    >
+      @for (task of inProgress(); track task.id) {
+        <app-task-card
+        cdkDrag
+        [task]="task"
+        (taskDeleted)="deleteTask($event)"
+        (taskEdited)="editTask($event)"
+      ></app-task-card>
+      }
+    </div>
+  </div>
+
+  <!-- 🟦 DONE -->
+  <div class="kanban-column">
+    <h2>Done</h2>
+    <div
+      cdkDropList
+      id="doneList"
+      [cdkDropListData]="done()"
+      [cdkDropListConnectedTo]="['todoList', 'inProgressList']"
+      class="kanban-list"
+      (cdkDropListDropped)="drop($event)"
+    >
+      @for (task of done(); track task.id) {
+        <app-task-card
+        cdkDrag
+        [task]="task"
+        (taskDeleted)="deleteTask($event)"
+        (taskEdited)="editTask($event)"
+      ></app-task-card>
+      }
+    </div>
+  </div>
+</div>

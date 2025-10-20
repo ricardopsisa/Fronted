@@ -1,0 +1,69 @@
+/* Cada tarjeta de tarea */
+.kanban-item {
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  cursor: grab;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: all 0.15s ease;
+  color: black;
+}
+.kanban-item-title {
+  display: flex;
+  justify-content: space-between;
+}
+.kanban-item-edit,
+.kanban-item-delete {
+  border: none;
+  background: transparent;
+  width: fit-content;
+  height: fit-content;
+}
+.kanban-item-edit img,
+.kanban-item-delete img {
+  height: 20px;
+  width: 20px;
+  object-fit: cover;
+}
+.kanban-item-description,
+.kanban-input-title,h2 {
+  text-wrap: wrap;
+  word-break: break-all;
+  height: fit-content;
+}
+/* Cuando se está arrastrando una tarea */
+.kanban-item.cdk-drag-preview {
+  background: #e0f2fe;
+  transform: rotate(3deg);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Cuando el ítem se arrastra, dejar espacio donde estaba */
+.kanban-item.cdk-drag-placeholder {
+  opacity: 0.3;
+  border: 2px dashed #60a5fa;
+}
+
+/* Hover normal */
+.kanban-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+input {
+  border: 1px solid rgba(0, 0, 0, 0.317);
+  outline: none;
+  background-color: transparent;
+  width: 100%;
+  font-size: 2rem;
+}
+textarea {
+  border: 1px solid black;
+  outline: none;
+  background-color: transparent;
+  width: 100%;
+    height: 200px;
+}
+.kanban-item-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+}

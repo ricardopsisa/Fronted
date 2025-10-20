@@ -1,0 +1,55 @@
+<div
+  class="kanban-item"
+  [ngStyle]="{
+    backgroundColor:
+      task.status == 'todo'
+        ? '#fbe812'
+        : task.status == 'in-progress'
+        ? '#f6981a'
+        : task.status == 'done'
+        ? '#64b445'
+        : '#ae71ad'
+  }"
+>
+  <div class="kanban-item-title">
+    @if (editing) {
+    <input
+      type="text"
+      [value]="task.title"
+      (input)="onChangeTitle($event)"
+      class="kanban-input-title"
+    />
+
+    <div class="kanban-item-buttons">
+      <button (click)="toggleEditing(true)" class="kanban-item-edit">
+        <img src="/icons/check.svg" alt="check" />
+      </button>
+      <button (click)="toggleEditing()" class="kanban-item-delete">
+        <img src="/icons/cancel.svg" alt="cancel" />
+      </button>
+    </div>
+    } @else {
+    <h2>{{ task.title }}</h2>
+    <div>
+      <button (click)="toggleEditing()" class="kanban-item-edit">
+        <img src="/icons/edit.svg" alt="Edit" />
+      </button>
+      <button (click)="onTaskDeleted()" class="kanban-item-delete">
+        <img src="/icons/trash.svg" alt="Delete" />
+      </button>
+    </div>
+    }
+  </div>
+
+  <div class="kanban-item-description">
+    @if (!editing) {
+    <p>{{ task.description }}</p>
+    } @else {
+    <textarea
+      [value]="task.description"
+      (input)="onChangeDescription($event)"
+      class="kanban-textarea"
+    ></textarea>
+    }
+  </div>
+</div>
